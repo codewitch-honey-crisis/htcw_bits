@@ -1,6 +1,6 @@
 {
     "name": "htcw_bits",
-    "version": "1.0.19",
+    "version": "1.4.6",
     "description": "Provides advanced bit manipulation",
     "keywords": ["bits","binary","data"],
     "authors": {

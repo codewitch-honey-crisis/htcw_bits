@@ -1,6 +1,6 @@
 {
     "name": "htcw_bits",
-    "version": "1.0.18",
+    "version": "1.0.19",
     "description": "Provides advanced bit manipulation",
     "keywords": ["bits","binary","data"],
     "authors": {
@@ -11,8 +11,7 @@
     "frameworks": "*",
     "platforms": "*",
     "build": {
-        "unflags": "-std=gnu++11",
-        "flags": "-std=gnu++14"
+        "unflags": ["-std=gnu++11", "-std=c++11"]
     },
     "repository":
     {

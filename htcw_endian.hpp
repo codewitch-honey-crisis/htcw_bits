@@ -5,6 +5,15 @@
 #ifndef HTCW_MAX_WORD
 #define HTCW_MAX_WORD 64
 #endif
+// Prefer the compiler's own byte order report when it has one (GCC, clang,
+// and most embedded toolchains define __BYTE_ORDER__)
+#if !defined(HTCW_LITTLE_ENDIAN) && !defined(HTCW_BIG_ENDIAN) && defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__) && defined(__ORDER_LITTLE_ENDIAN__)
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+#define HTCW_BIG_ENDIAN
+#elif __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+#define HTCW_LITTLE_ENDIAN
+#endif
+#endif
 #if !defined(HTCW_LITTLE_ENDIAN) && !defined(HTCW_BIG_ENDIAN)
 #ifdef ARDUINO_ARCH_STM32
 #define HTCW_LITTLE_ENDIAN
@@ -36,7 +45,8 @@
 #if !defined(HTCW_LITTLE_ENDIAN) && !defined(HTCW_BIG_ENDIAN) && defined(__arm__)
 #define HTCW_LITTLE_ENDIAN
 #endif
-#if !defined(HTCW_LITTLE_ENDIAN) && !defined(HTCW_BIG_ENDIAN) && defined(_M_X64)
+#if !defined(HTCW_LITTLE_ENDIAN) && !defined(HTCW_BIG_ENDIAN) && (defined(_M_X64) || defined(_M_IX86) || defined(_M_ARM) || defined(_M_ARM64) || defined(_WIN32))
+// all Windows targets are little endian
 #define HTCW_LITTLE_ENDIAN
 #endif
 namespace bits {
@@ -80,8 +90,8 @@ constexpr static inline uint64_t swap(uint64_t value) {
     x = (x & 0x00FF00FF00FF00FF) << 8 | (x & 0xFF00FF00FF00FF00) >> 8;
     return x;
 #endif
-#endif
 }
+#endif
 // swaps byte order (no-op to resolve ambiguous overload)
 constexpr static inline uint8_t swap(uint8_t value) {
     return value;
